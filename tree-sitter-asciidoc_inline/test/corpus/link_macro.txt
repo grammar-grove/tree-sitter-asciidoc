@@ -1,0 +1,49 @@
+==================
+Link and mailto macros
+==================
+
+follow link:qqq[] and mailto:rrr[sss]
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr)))))
+
+==================
+Empty link text followed by a word
+==================
+
+link:[https://pottery.test/glazes/]Recipes follow
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr
+          (autolink
+            (uri
+              (link_url)))))))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word)))

@@ -1,0 +1,34 @@
+==================
+Pass macro with substitutions
+==================
+
+This pass:q[<ins>mark *it* </ins>] stays raw.
+This pass:q,a[<ins>mark _{potname}_ </ins>] stays raw.
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (macro_passthrough
+      (macro_name)
+      (target)
+      (attr)))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (macro_passthrough
+      (macro_name)
+      (target)
+      (attr)))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element))

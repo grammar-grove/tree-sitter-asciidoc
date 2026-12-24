@@ -1,0 +1,46 @@
+==================
+Keys and buttons in a sentence
+==================
+
+press kbd:[F9] or kbd:[Alt+Shift+P] or kbd:[Alt+\]] or kbd:[Alt,P] or btn:[Fire].
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element))

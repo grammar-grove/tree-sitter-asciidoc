@@ -1,0 +1,32 @@
+==================
+Conditional directive
+==================
+
+ifdef::studio-open[]
+Shown while the studio is open.
+endif::[]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target))))

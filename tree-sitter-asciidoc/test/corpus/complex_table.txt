@@ -1,0 +1,86 @@
+==================
+Table with spans, styled cells and a nested table
+==================
+
+|===
+|cone |colour |soak |notes
+
+.3+a|bisque
+
+* slow ramp
+* open lid
+- [x] logged
+- [x] checked
+
+<e|06 2.2+a|amber
+
+!===
+!top .2+!side
+!base a!
+
+. load
+. close
+!===
+
+a|peep hole
+
+. look
+. plug
+
+2+^s|cool down <m|overnight
+|===
+
+---
+
+(document
+  (block_element
+    (section_block
+      (table_block
+        (table_block_marker)
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_attr)
+          (table_cell_content))
+        (table_cell
+          (table_cell_attr)
+          (table_cell_content))
+        (table_cell
+          (table_cell_attr)
+          (table_cell_content))
+        (ntable_block
+          (ntable_block_marker)
+          (ntable_cell)
+          (ntable_cell
+            (table_cell_attr))
+          (ntable_cell)
+          (ntable_cell
+            (table_cell_attr)
+            (section_block
+              (list
+                (ordered_list
+                  (ordered_list_item
+                    (ordered_list_marker
+                      (list_marker_dot))
+                    (line))
+                  (ordered_list_item
+                    (ordered_list_marker
+                      (list_marker_dot))
+                    (line))))))
+          (ntable_block_marker))
+        (table_cell
+          (table_cell_attr)
+          (table_cell_content))
+        (table_cell
+          (table_cell_attr)
+          (table_cell_content))
+        (table_cell
+          (table_cell_attr)
+          (table_cell_content))
+        (table_block_marker)))))

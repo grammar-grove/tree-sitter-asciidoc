@@ -1,0 +1,131 @@
+==================
+Block style with a language
+==================
+
+[source,lua]
+x
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (block_style))
+        (positional_attr)
+        (element_attr_marker))
+      (paragraph
+        (line)))))
+
+==================
+Shorthand id
+==================
+
+[#wheel]
+x
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (id))
+        (element_attr_marker))
+      (paragraph
+        (line)))))
+
+==================
+Shorthand roles and options
+==================
+
+[.wide.muted%header%autowidth]
+x
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (role)
+          (role)
+          (option)
+          (option))
+        (element_attr_marker))
+      (paragraph
+        (line)))))
+
+==================
+Style with every shorthand and a quoted value
+==================
+
+[source#kiln.hot%nowrap,lua,cols="2,3"]
+x
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (block_style)
+          (id)
+          (role)
+          (option))
+        (positional_attr)
+        (named_attr
+          (attribute_name)
+          (attribute_value
+            (value)))
+        (element_attr_marker))
+      (paragraph
+        (line)))))
+
+==================
+Several positional attributes
+==================
+
+[verse,Basho,Hokku]
+x
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (block_style))
+        (positional_attr)
+        (positional_attr)
+        (element_attr_marker))
+      (paragraph
+        (line)))))
+
+==================
+Attribute list with nothing in it
+==================
+
+[]
+x
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (element_attr_marker))
+      (paragraph
+        (line)))))

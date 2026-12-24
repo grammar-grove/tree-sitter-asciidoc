@@ -1,0 +1,53 @@
+==================
+Positional and named attributes
+==================
+
+image:j.png[A jar,120,role=thumb]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr)
+        (positional_attr)
+        (named_attr
+          (attribute_name)
+          (attribute_value))))))
+
+==================
+Quoted value holding a comma
+==================
+
+indexterm:[glaze,"Stone, Ada"]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr)))))
+
+==================
+Attribute reference inside a value
+==================
+
+link:y[Visit {studio}]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr
+          (attribute_reference
+            (attribute_name)))))))

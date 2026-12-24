@@ -1,0 +1,36 @@
+==================
+Menu selections
+==================
+
+menu:Kiln[Start Firing...]
+menu:Wheel[]
+menu:Tools[Trim Mode > Fine]
+menu:Tools[Trim Mode, Fine]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr
+          (replacement)))))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr)
+        (positional_attr)))))

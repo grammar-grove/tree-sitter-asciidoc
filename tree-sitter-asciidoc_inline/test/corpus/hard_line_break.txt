@@ -1,0 +1,75 @@
+==================
+Trailing plus breaks the line
+==================
+
+clay +
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (hard_wrap)))
+
+==================
+Plus inside a passthrough is no break
+==================
+
++clay+
+
+---
+
+(inline
+  (inline_element
+    (passthrough)))
+
+==================
+Trailing space prevents a passthrough
+==================
+
++clay +
+
+---
+
+(inline
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (hard_wrap)))
+
+==================
+Plus on its own is punctuation
+==================
+
++
+
+---
+
+(inline
+  (inline_element))
+
+==================
+Indented plus on its own is punctuation
+==================
+
+      +
+
+---
+
+(inline
+  (inline_element))
+
+==================
+Plus touching a word is no break
+==================
+
+clay+
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element))

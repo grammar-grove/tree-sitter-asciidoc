@@ -1,0 +1,148 @@
+==================
+Quote block and Markdown style quotes
+==================
+
+[quote,Overheard at the Kiln]
+____
+Ada: The cone is bending already. Look! Look! It went over!
+Cato: Shut the damper!
+Ada: Oh, splendid! Did you see it? Did you see it, eh? That's what I told you! Did you watch him squint at the spy hole? You watched, Didn't you?
+____
+
+> A bowl left to dry slowly is a bowl that keeps its rim,
+> and a potter left to work slowly keeps her temper.
+> -- Ada Stone, Studio Notes: Book 3
+
+> > Is the kiln cool?
+>
+> Some *Markdown* lives in this file!
+>
+> > Which parts?
+>
+> * Quotes
+> * Titles
+> * Code fences
+>
+> > More?
+>
+> Yes. Potters borrow from both notations.
+
+"A bowl left to dry slowly is a bowl that keeps its rim,
+and a potter left to work slowly keeps her temper."
+-- Ada Stone, Studio Notes: Book 3
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (block_style))
+        (positional_attr)
+        (element_attr_marker))
+      (quoted_block
+        (quoted_block_start_marker)
+        (line)
+        (line)
+        (line)
+        (quoted_block_end_marker))))
+  (block_element
+    (section_block
+      (quoted_md_block
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (quoted_block_md_marker)
+        (line)
+        (quoted_block_md_marker)
+        (quoted_block_md_marker)
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line)
+        (quoted_line
+          (quoted_paragraph_marker)
+          (line))))))
+
+==================
+Quote fences of five and eight underscores
+==================
+
+_____
+Held by five underscores.
+_____
+
+________
+Held by eight underscores.
+________
+
+---
+
+(document
+  (block_element
+    (section_block
+      (quoted_block
+        (quoted_block_start_marker)
+        (line)
+        (quoted_block_end_marker))))
+  (block_element
+    (section_block
+      (quoted_block
+        (quoted_block_start_marker)
+        (line)
+        (quoted_block_end_marker)))))
+
+==================
+Quote block nested in a longer one
+==================
+
+______
+Said the teacher.
+
+____
+Said the pupil.
+____
+
+Said the teacher again.
+______
+
+---
+
+(document
+  (block_element
+    (section_block
+      (quoted_block
+        (quoted_block_start_marker)
+        (line)
+        (quoted_block
+          (quoted_block_start_marker)
+          (line)
+          (quoted_block_end_marker))
+        (line)
+        (quoted_block_end_marker)))))

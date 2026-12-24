@@ -1,0 +1,198 @@
+==================
+Author with first, middle and last name
+==================
+
+= Kiln Log
+Ada Marie Stone <ada@pottery.test>
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (author_line
+        (author
+          (firstname)
+          (middlename)
+          (lastname)
+          (email))))))
+
+==================
+Several authors
+==================
+
+= Kiln Log
+Ada M. Stone <ada@pottery.test>; B. Reed; Cato Lind <cato@pottery.test>
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (author_line
+        (author
+          (firstname)
+          (middlename)
+          (lastname)
+          (email))
+        (author
+          (firstname)
+          (lastname))
+        (author
+          (firstname)
+          (lastname)
+          (email))))))
+
+==================
+Author set through attributes
+==================
+
+= Kiln Log
+:author: Ada M. Stone
+:email: ada@pottery.test
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line)))))
+
+==================
+Attribute references to later authors
+==================
+
+= Kiln Log
+Ada M. Stone <ada@pottery.test>; B. Reed; Cato Lind <cato@pottery.test>
+
+.Shift of {author_2}
+Potter {lastname_2} loads on Mondays.
+
+.Shift of {author_3}
+{firstname_3} signs as {authorinitials_3}.
+
+.Shift of {author}
+Write to {firstname} via {email}.
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (author_line
+        (author
+          (firstname)
+          (middlename)
+          (lastname)
+          (email))
+        (author
+          (firstname)
+          (lastname))
+        (author
+          (firstname)
+          (lastname)
+          (email)))))
+  (block_element
+    (section_block
+      (block_title
+        (block_title_marker)
+        (line))
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (block_title
+        (block_title_marker)
+        (line))
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (block_title
+        (block_title_marker)
+        (line))
+      (paragraph
+        (line)))))
+
+==================
+Authors with underscores and accents
+==================
+
+= Wheel Throwing Primer
+Anne_Sofie Berg; Iván Peña_del_Río
+
+Opening notes by {firstname}.
+
+Closing notes by {lastname_2}.
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (author_line
+        (author
+          (firstname)
+          (lastname))
+        (author
+          (firstname)
+          (lastname)))))
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))
+
+==================
+Author attribute with a compound first name
+==================
+
+= Slip Recipes
+:author: Lou_Ann Carver
+
+== Notes from {author}
+
+{firstname} mixes slip before the wheel is cleaned.
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))))
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section_block
+        (paragraph
+          (line))))))

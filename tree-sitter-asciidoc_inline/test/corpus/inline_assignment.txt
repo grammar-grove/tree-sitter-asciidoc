@@ -1,0 +1,24 @@
+==================
+Assigning an id inline
+==================
+
+[#cool_the_kiln]#cool the kiln#
+[[cool_the_kiln]]cool the kiln
+
+---
+
+(inline
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element
+    (highlight))
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word)))

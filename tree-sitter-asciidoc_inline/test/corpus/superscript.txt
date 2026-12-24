@@ -1,0 +1,64 @@
+==================
+Superscript
+==================
+
+x=ab^3^
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (superscript)))
+
+==================
+Subscript
+==================
+
+CO~2~
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (subscript)))
+
+==================
+Both on one line
+==================
+
+N~2~ and s^3^
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (subscript))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (superscript)))
+
+==================
+Escaped delimiter inside a superscript
+==================
+
+y^c\^d^
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (superscript)))

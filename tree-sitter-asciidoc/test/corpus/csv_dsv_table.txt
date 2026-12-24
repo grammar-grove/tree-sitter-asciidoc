@@ -1,0 +1,67 @@
+==================
+CSV shorthand table
+==================
+
+,===
+Glaze,Cone
+Celadon,10
+,===
+
+---
+
+(document
+  (block_element
+    (section_block
+      (csv_table_block
+        (csv_table_block_marker)
+        (csv_record
+          (table_cell_content)
+          (table_cell_content))
+        (csv_record
+          (table_cell_content)
+          (table_cell_content))
+        (csv_table_block_marker)))))
+
+==================
+CSV shorthand table with blank fields
+==================
+
+,===
+x,,z
+,y
+,===
+
+---
+
+(document
+  (block_element
+    (section_block
+      (csv_table_block
+        (csv_table_block_marker)
+        (csv_record
+          (table_cell_content)
+          (table_cell_content))
+        (csv_record
+          (table_cell_content))
+        (csv_table_block_marker)))))
+
+==================
+DSV shorthand table
+==================
+
+:===
+ash:salt:iron
+:===
+
+---
+
+(document
+  (block_element
+    (section_block
+      (dsv_table_block
+        (dsv_table_block_marker)
+        (dsv_record
+          (table_cell_content)
+          (table_cell_content)
+          (table_cell_content))
+        (dsv_table_block_marker)))))

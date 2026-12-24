@@ -1,0 +1,95 @@
+==================
+Numbered, dotted and lettered lists
+==================
+
+1. Wedge
+2. Centre
+3. Pull
+
+. Stoneware
+* Buff
+* Speckled
+* Black
+. Porcelain
+* White
+* Ivory
+
+α. Bisque
+β. Glaze
+γ. Fire
+
+---
+
+(document
+  (block_element
+    (section_block
+      (list
+        (ordered_list
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_digit))
+            (line))
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_digit))
+            (line))
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_digit))
+            (line))
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_dot))
+            (line))))))
+  (block_element
+    (section_block
+      (list
+        (unordered_list
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))))))
+  (block_element
+    (section_block
+      (list
+        (ordered_list
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_dot))
+            (line))))))
+  (block_element
+    (section_block
+      (list
+        (unordered_list
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))))))
+  (block_element
+    (section_block
+      (list
+        (ordered_list
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_geek))
+            (line))
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_geek))
+            (line))
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_geek))
+            (line)))))))

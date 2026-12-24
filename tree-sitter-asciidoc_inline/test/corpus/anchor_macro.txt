@@ -1,0 +1,34 @@
+==================
+Anchors in both notations
+==================
+
+see [[bench]] or [[bench,The Bench]] or anchor:bench[] or anchor:bench[The Bench]
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element
+    (word))
+  (inline_element
+    (id_assignment
+      (id)
+      (reftext)))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr)))))

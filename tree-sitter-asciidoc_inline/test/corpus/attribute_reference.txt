@@ -1,0 +1,85 @@
+==================
+Reference to a user attribute
+==================
+
+Visit {studioname} soon
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (attribute_reference
+      (attribute_name)))
+  (inline_element
+    (word)))
+
+==================
+Names with hyphens and digits
+==================
+
+{wheel-speed-2}
+
+---
+
+(inline
+  (inline_element
+    (attribute_reference
+      (attribute_name))))
+
+==================
+Predefined names use their own node
+==================
+
+one {vbar} or {cpp}
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (intrinsic_attributes_pair
+      (intrinsic_attributes)))
+  (inline_element
+    (word))
+  (inline_element
+    (intrinsic_attributes_pair
+      (intrinsic_attributes))))
+
+==================
+A user name that starts like a predefined one
+==================
+
+{vbar9}
+
+---
+
+(inline
+  (inline_element
+    (attribute_reference
+      (attribute_name))))
+
+==================
+References inside a macro target and its attributes
+==================
+
+image:{assets}/jar.png[jar,link="{assets}/b"]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target
+        (attribute_reference
+          (attribute_name)))
+      (attr
+        (positional_attr)
+        (named_attr
+          (attribute_name)
+          (attribute_value
+            (attribute_reference
+              (attribute_name))))))))

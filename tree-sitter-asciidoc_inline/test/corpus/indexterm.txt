@@ -1,0 +1,38 @@
+==================
+Visible and hidden index terms
+==================
+
+(((glaze, "Stone, Ada")))
+(((Kiln, loading)))
+(((Wipe the foot ring)))
+indexterm:[potter, Ada, Stone]
+indexterm2:[Ada, Stone]
+
+---
+
+(inline
+  (inline_element
+    (index_term
+      (term)
+      (term)
+      (term)))
+  (inline_element
+    (index_term
+      (term)
+      (term)))
+  (inline_element
+    (index_term
+      (term)))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr)
+        (positional_attr))))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr)))))

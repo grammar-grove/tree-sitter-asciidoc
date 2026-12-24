@@ -1,0 +1,38 @@
+==================
+Each admonition label
+==================
+
+NOTE: the kiln is warm
+TIP: wedge the clay twice
+IMPORTANT: vent the room
+CAUTION: shelves are fragile
+WARNING: do not open the door
+
+---
+
+(document
+  (block_element
+    (section_block
+      (admonition
+        (admonition_note)
+        (line))))
+  (block_element
+    (section_block
+      (admonition
+        (admonition_tip)
+        (line))))
+  (block_element
+    (section_block
+      (admonition
+        (admonition_important)
+        (line))))
+  (block_element
+    (section_block
+      (admonition
+        (admonition_caution)
+        (line))))
+  (block_element
+    (section_block
+      (admonition
+        (admonition_warning)
+        (line)))))

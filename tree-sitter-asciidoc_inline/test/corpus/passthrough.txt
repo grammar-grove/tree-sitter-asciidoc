@@ -1,0 +1,55 @@
+==================
+Empty pass macro
+==================
+
+pass:[]
+
+---
+
+(inline
+  (inline_element
+    (macro_passthrough
+      (macro_name))))
+
+==================
+Each passthrough form
+==================
+
++clay+
+`slip`
+$$grog$$
+$$grog$$
+pass:quotes[clay]
+
+---
+
+(inline
+  (inline_element
+    (passthrough))
+  (inline_element
+    (monospace))
+  (inline_element
+    (passthrough))
+  (inline_element
+    (passthrough))
+  (inline_element
+    (macro_passthrough
+      (macro_name)
+      (target)
+      (attr))))
+
+==================
+Triple and double plus
+==================
+
++++<i>wet</i>+++ and ++anywhere++
+
+---
+
+(inline
+  (inline_element
+    (passthrough))
+  (inline_element
+    (word))
+  (inline_element
+    (passthrough)))

@@ -1,0 +1,139 @@
+==================|||
+Include macros with and without attributes
+==================|||
+
+= Kiln Log
+include::shared-settings.adoc[]
+include::shared-links.adoc[]
+:url-studio: https://pottery.test
+
+Opening remarks.
+
+include::glazes.adoc[]
+
+include::glaze-table[leveloffset=+1,lines=2..9,tag=celadon,indent=0,encoding=utf-8,opts=optional]
+
+include::{partsdir}/cones.adoc[]
+
+[source,lua]
+----
+include::{partsdir}/scripts/weigh.lua[]
+----
+
+image::kiln.png[Kiln]
+
+---|||
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (block_macro
+        (block_macro_name)
+        (target))
+      (block_macro
+        (block_macro_name)
+        (target))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (block_macro
+        (block_macro_name)
+        (target))))
+  (block_element
+    (section_block
+      (block_macro
+        (block_macro_name)
+        (target)
+        (block_macro_attr
+          (attribute_name)
+          (attribute_value))
+        (block_macro_attr
+          (attribute_name)
+          (attribute_value))
+        (block_macro_attr
+          (attribute_name)
+          (attribute_value))
+        (block_macro_attr
+          (attribute_name)
+          (attribute_value))
+        (block_macro_attr
+          (attribute_name)
+          (attribute_value))
+        (block_macro_attr
+          (attribute_name)
+          (attribute_value)))))
+  (block_element
+    (section_block
+      (block_macro
+        (block_macro_name)
+        (target))))
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (positional_attr
+          (block_style))
+        (positional_attr)
+        (element_attr_marker))
+      (listing_block
+        (listing_block_start_marker)
+        (listing_block_body
+          (block_macro
+            (block_macro_name)
+            (target)))
+        (listing_block_end_marker))))
+  (block_element
+    (section_block
+      (block_macro
+        (block_macro_name)
+        (target)
+        (block_macro_attr
+          (attribute_name))))))
+
+==================|||
+Paragraphs joined by a continuation
+==================|||
+
+trim
++
+dry
+
+---|||
+
+(document
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))
+
+==================|||
+Anchor before text
+==================|||
+
+[[cone6]]firing range
+
+---|||
+
+(document
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))

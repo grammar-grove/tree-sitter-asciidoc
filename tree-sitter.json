@@ -1,0 +1,39 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "asciidoc",
+      "camelcase": "Asciidoc",
+      "scope": "source.asciidoc",
+      "path": "tree-sitter-asciidoc",
+      "file-types": ["adoc", "asciidoc"],
+      "highlights": "tree-sitter-asciidoc/queries/highlights.scm",
+      "injections": "tree-sitter-asciidoc/queries/injections.scm",
+      "tags": "tree-sitter-asciidoc/queries/tags.scm",
+      "injection-regex": "^(adoc|asciidoc)$"
+    },
+    {
+      "name": "asciidoc_inline",
+      "camelcase": "AsciidocInline",
+      "scope": "source.asciidoc_inline",
+      "path": "tree-sitter-asciidoc_inline",
+      "highlights": "tree-sitter-asciidoc_inline/queries/highlights.scm",
+      "injections": "tree-sitter-asciidoc_inline/queries/injections.scm",
+      "injection-regex": "^asciidoc_inline$"
+    }
+  ],
+  "metadata": {
+    "version": "0.10.1",
+    "license": "Apache-2.0 AND MIT",
+    "description": "AsciiDoc grammar for tree-sitter",
+    "authors": [
+      {
+        "name": "Loongtao Zhang",
+        "email": "loongtao.zhang@outlook.com"
+      }
+    ],
+    "links": {
+      "repository": "https://github.com/grammar-grove/tree-sitter-asciidoc"
+    }
+  }
+}

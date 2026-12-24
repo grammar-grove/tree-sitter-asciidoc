@@ -1,0 +1,27 @@
+==================
+Three math macros
+==================
+
+solve stem:[y != 1] or asciimath:[y != 1] or latexmath:[\sqrt{9} = 3]
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (stem_macro
+      (macro_name)
+      (attr)))
+  (inline_element
+    (word))
+  (inline_element
+    (stem_macro
+      (macro_name)
+      (attr)))
+  (inline_element
+    (word))
+  (inline_element
+    (stem_macro
+      (macro_name)
+      (attr))))

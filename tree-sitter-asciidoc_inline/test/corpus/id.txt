@@ -1,0 +1,62 @@
+==================
+Block id shorthand before a list
+==================
+
+[#chores]
+* Sweep
+* Wipe
+
+---
+
+(inline
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word)))
+
+==================
+Double bracket id before a list
+==================
+
+[[chores]]
+* Sweep
+* Wipe
+
+---
+
+(inline
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word)))
+
+==================
+Ids on inline spans
+==================
+
+[#cool_the_kiln]#cool the kiln#
+[#cool_the_kiln]#cool the kiln#
+
+---
+
+(inline
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element
+    (highlight))
+  (inline_element
+    (id_assignment
+      (id)))
+  (inline_element
+    (highlight)))

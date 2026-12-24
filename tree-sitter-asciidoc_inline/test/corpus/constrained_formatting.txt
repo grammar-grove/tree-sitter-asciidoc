@@ -1,0 +1,73 @@
+==================
+A single hash does not highlight
+==================
+
+shelf #4 is full
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word)))
+
+==================
+Underscores within a name are not italic
+==================
+
+load_the_kiln y
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word)))
+
+==================
+A lone asterisk is not strong
+==================
+
+one * mark
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word)))
+
+==================
+Delimiters inside a word stay in the span
+==================
+
+_"POT07_RUN02_2031_A"_ and *x_y_z*
+
+---
+
+(inline
+  (inline_element
+    (italic))
+  (inline_element
+    (word))
+  (inline_element
+    (emphasis)))

@@ -1,0 +1,71 @@
+==================
+Table inside a table cell
+==================
+
+[cols="3,2a"]
+|===
+| Shelf | Load
+
+| upper
+| bowls
+
+| lower
+| jars
+
+[cols="1,1"]
+!===
+! Size ! Count
+
+! small
+! nine
+
+! large
+! two
+
+!===
+
+|===
+
+---
+
+(document
+  (block_element
+    (section_block
+      (element_attr
+        (element_attr_marker)
+        (named_attr
+          (attribute_name)
+          (attribute_value
+            (value)))
+        (element_attr_marker))
+      (table_block
+        (table_block_marker)
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (table_cell
+          (table_cell_content))
+        (ntable_block
+          (element_attr
+            (element_attr_marker)
+            (named_attr
+              (attribute_name)
+              (attribute_value
+                (value)))
+            (element_attr_marker))
+          (ntable_block_marker)
+          (ntable_cell)
+          (ntable_cell)
+          (ntable_cell)
+          (ntable_cell)
+          (ntable_cell)
+          (ntable_cell)
+          (ntable_block_marker))
+        (table_block_marker)))))

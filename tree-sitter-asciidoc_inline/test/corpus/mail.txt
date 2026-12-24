@@ -1,0 +1,18 @@
+==================
+Email address in a sentence
+==================
+
+send email: ada.stone@pottery.test
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (autolink
+      (uri
+        (email)))))

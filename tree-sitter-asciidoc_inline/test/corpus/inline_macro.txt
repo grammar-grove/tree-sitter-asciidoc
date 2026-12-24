@@ -1,0 +1,128 @@
+==================
+Keyboard and button macros
+==================
+
+kbd:[Alt+Shift+P kbd:[Alt+Shift+P]]
+press kbd:[F9] or kbd:[Alt+Shift+P] or kbd:[Alt+\]] or kbd:[Alt,P] or btn:[Fire].
+press kbd:{cpp}[F9] or kbd:[Alt+Shift+P] or kbd:[Alt+\]] or kbd:[Alt,P] or btn:[Fire].
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target
+        (attribute_reference
+          (attribute_name)))
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr))))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr))))
+  (inline_element))
+
+==================
+Quoted attribute in an index term
+==================
+
+indexterm:[glaze, "Stone, Ada"]
+
+---
+
+(inline
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (attr
+        (positional_attr)
+        (positional_attr)))))
+
+==================
+Macro written without a space before it
+==================
+
+zzzzfootnote:zzzz[bbbb]
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (footnote
+      (macro_name)
+      (target)
+      (attr
+        (positional_attr)))))

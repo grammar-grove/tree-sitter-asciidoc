@@ -1,0 +1,137 @@
+==================|||
+Document title, attributes and section levels
+==================|||
+
+= Studio Handbook (Top)
+:url-team: https://pottery.test/team
+:url-wheel: {url-team}/wheels
+:toc:
+:motto: centre \
+then pull
+:toc-title: List of Chapters
+
+== Chapter One
+
+=== Part One
+
+==== Topic One
+
+===== Detail One
+
+====== Aside One
+
+== Chapter Two
+
+= Late Title
+
+= Another Late Title
+
+== Chapter Three
+
+==== Jumped Heading
+
+---|||
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))))
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section
+        (title2
+          (title_h2_marker)
+          (line))
+        (section
+          (title3
+            (title_h3_marker)
+            (line))
+          (section
+            (title4
+              (title_h4_marker)
+              (line))
+            (section
+              (title5
+                (title_h5_marker)
+                (line))))))))
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))))
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)))
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)))
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section
+        (title3
+          (title_h3_marker)
+          (line))))))
+
+==================|||
+Attribute values holding globs or nothing
+==================|||
+
+= S
+:sources: -i kilns/**/*.lua
+:blank: 
+
+body
+
+---|||
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker))))
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))

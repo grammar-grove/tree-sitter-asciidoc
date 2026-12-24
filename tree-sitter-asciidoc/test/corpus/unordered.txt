@@ -1,0 +1,253 @@
+==================|||
+Asterisk, hyphen and nested unordered lists
+==================|||
+
+* Ada Stone
+* Bo Reed
+* Cato Lind
+
+- Ada Stone
+- Bo Reed
+- Cato Lind
+
+* Outer item
+- Inner item
+
+* Outer item
+
+* Studio tour
+** Glaze room
+*** Bucket shelf
+** Yard
+
+* Unmarked jar by the sink
+
+---|||
+
+(document
+  (block_element
+    (section_block
+      (list
+        (unordered_list
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_hyphen))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_hyphen))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_hyphen))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_hyphen))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line)))))))
+
+==================|||
+List continuation
+==================|||
+
+* Every firing begins with a cold kiln.
++
+Warm kilns wait.
+
+* Every firing ends with a closed damper.
++
+----
+= Damper Rules
+----
++
+Leave the lid shut.
+
+* Cone packs, when used, sit beside the spy hole.
++
+----
+= Cone Packs
+Ada Stone <ada@pottery.test>
+v2.3, 2023-05-09
+----
+
+* A firing log opens with its date.
++
+--
+A sample heading:
+
+----
+= Firing Log
+----
+
+NOTE: A date is enough.
+--
+
+* one more shelf
++
+--
+include::shelf-notes.adoc[]
+--
+
+. {empty}
++
+----
+weigh()
+----
+. {empty}
++
+----
+weigh()
+----
+
+---|||
+
+(document
+  (block_element
+    (section_block
+      (list
+        (unordered_list
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (paragraph
+                  (line)))))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (listing_block
+                  (listing_block_start_marker)
+                  (listing_block_body)
+                  (listing_block_end_marker)))))))))
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line))))
+  (block_element
+    (section_block
+      (list
+        (unordered_list
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (listing_block
+                  (listing_block_start_marker)
+                  (listing_block_body)
+                  (listing_block_end_marker)))))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (open_block
+                  (open_block_marker)
+                  (section_block
+                    (paragraph
+                      (line)))
+                  (section_block
+                    (listing_block
+                      (listing_block_start_marker)
+                      (listing_block_body)
+                      (listing_block_end_marker)))
+                  (section_block
+                    (admonition
+                      (admonition_note)
+                      (line)))
+                  (open_block_marker)))))
+          (unordered_list_item
+            (unordered_list_marker
+              (list_marker_star))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (open_block
+                  (open_block_marker)
+                  (section_block
+                    (block_macro
+                      (block_macro_name)
+                      (target)))
+                  (open_block_marker)))))))))
+  (block_element
+    (section_block
+      (list
+        (ordered_list
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_dot))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (listing_block
+                  (listing_block_start_marker)
+                  (listing_block_body)
+                  (listing_block_end_marker)))))
+          (ordered_list_item
+            (ordered_list_marker
+              (list_marker_dot))
+            (line)
+            (list_continuation)
+            (block_element
+              (section_block
+                (listing_block
+                  (listing_block_start_marker)
+                  (listing_block_body)
+                  (listing_block_end_marker))))))))))

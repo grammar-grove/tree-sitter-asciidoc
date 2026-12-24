@@ -1,0 +1,57 @@
+==================
+Curved double quotes
+==================
+
+"`wedged`"
+
+---
+
+(inline
+  (inline_element
+    (typographic_quote)))
+
+==================
+Curved single quotes
+==================
+
+'`wedged`'
+
+---
+
+(inline
+  (inline_element
+    (typographic_quote)))
+
+==================
+Curved quotes next to monospace
+==================
+
+"`y`" and `slip`
+
+---
+
+(inline
+  (inline_element
+    (typographic_quote))
+  (inline_element
+    (word))
+  (inline_element
+    (monospace)))
+
+==================
+Unclosed opener is punctuation
+==================
+
+"`never closed here
+
+---
+
+(inline
+  (inline_element)
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word)))

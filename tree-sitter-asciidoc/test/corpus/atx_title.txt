@@ -1,0 +1,95 @@
+==================
+Markdown style document title
+==================
+
+# Glaze Journal
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line))))
+
+==================
+Markdown style section titles
+==================
+
+## Clay
+### Stoneware
+#### Grog
+##### Mesh
+###### Sieve
+
+---
+
+(document
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section
+        (title2
+          (title_h2_marker)
+          (line))
+        (section
+          (title3
+            (title_h3_marker)
+            (line))
+          (section
+            (title4
+              (title_h4_marker)
+              (line))
+            (section
+              (title5
+                (title_h5_marker)
+                (line)))))))))
+
+==================
+Markdown style heading before a paragraph
+==================
+
+## Drying racks
+Keep them level.
+
+---
+
+(document
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section_block
+        (paragraph
+          (line))))))
+
+==================
+Hashes without a space remain text
+==================
+
+#Unfired#
+
+---
+
+(document
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))
+
+==================
+Seven hashes are no heading
+==================
+
+####### Deep
+
+---
+
+(document
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))

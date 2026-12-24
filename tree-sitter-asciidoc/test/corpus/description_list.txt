@@ -1,0 +1,78 @@
+==================
+Terms with inline descriptions
+==================
+
+Grog:: Fired clay, ground.
+Slip:: Liquid clay.
+
+---
+
+(document
+  (block_element
+    (section_block
+      (description_list
+        (description_list_item
+          (term)
+          (description_marker)
+          (line))
+        (description_list_item
+          (term)
+          (description_marker)
+          (line))))))
+
+==================
+Multi word term described on the following line
+==================
+
+Leather Hard::
+Firm enough to trim.
+
+---
+
+(document
+  (block_element
+    (section_block
+      (description_list
+        (description_list_item
+          (term)
+          (description_marker)
+          (line))))))
+
+==================
+Deeper levels and the question marker
+==================
+
+Foot::: ring
+Why;; because
+
+---
+
+(document
+  (block_element
+    (section_block
+      (description_list
+        (description_list_item
+          (term)
+          (description_marker)
+          (line))
+        (description_list_item
+          (term)
+          (description_marker)
+          (line))))))
+
+==================
+An image macro is not a description term
+==================
+
+image::jar.png[Jar]
+
+---
+
+(document
+  (block_element
+    (section_block
+      (block_macro
+        (block_macro_name)
+        (target)
+        (block_macro_attr
+          (attribute_name))))))

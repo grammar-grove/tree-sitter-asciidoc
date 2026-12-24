@@ -1,0 +1,84 @@
+==================
+Revision with number, date and remark
+==================
+
+= Kiln Log
+Ada Stone
+3.4, March 8, 2023: Spring firing notes
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (author_line
+        (author
+          (firstname)
+          (lastname)))
+      (revision_line
+        (revnumber)
+        (revdate)
+        (revremark)))))
+
+==================
+Revision number with a prefix and an attribute date
+==================
+
+= Kiln Log
+Ada Stone
+KLN12, {docdate}: A Small ⚱ Batch
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (author_line
+        (author
+          (firstname)
+          (lastname)))
+      (revision_line
+        (revnumber)
+        (revdate)
+        (revremark)))))
+
+==================
+Revision set through attributes
+==================
+
+= Kiln Log
+:revdate: May 9, 2023
+:revnumber: KLN12
+:revremark: Second batch of {doctitle}
+:version-label!:
+
+---
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)))))

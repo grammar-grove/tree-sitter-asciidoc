@@ -1,0 +1,108 @@
+==================|||
+Sections nest by level
+==================|||
+
+== Clay
+
+body
+
+=== Stoneware
+
+detail
+
+== Glaze
+
+end
+
+---|||
+
+(document
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section_block
+        (paragraph
+          (line)))
+      (section
+        (title2
+          (title_h2_marker)
+          (line))
+        (section_block
+          (paragraph
+            (line))))))
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section_block
+        (paragraph
+          (line))))))
+
+==================|||
+A skipped level still nests
+==================|||
+
+== Wheel
+
+==== Bats
+
+== Kiln
+
+---|||
+
+(document
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (section
+        (title3
+          (title_h3_marker)
+          (line)))))
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line)))))
+
+==================|||
+Comments do not end a section
+==================|||
+
+== Wheel
+
+// Remember the sponge.
+=== Trimming
+
+////
+Spare remarks kept out of the output.
+////
+
+rim
+
+---|||
+
+(document
+  (block_element
+    (section
+      (title1
+        (title_h1_marker)
+        (line))
+      (line_comment
+        (line_comment_marker)
+        (body))
+      (section
+        (title2
+          (title_h2_marker)
+          (line))
+        (block_comment
+          (block_comment_start_marker)
+          (body)
+          (block_comment_end_marker))
+        (section_block
+          (paragraph
+            (line)))))))

@@ -1,0 +1,44 @@
+==================
+Role on a constrained span
+==================
+
+Mark [.stamped]#here#
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (roled_text
+      (role)
+      (highlight))))
+
+==================
+Role on an unconstrained span
+==================
+
+[.tall]##here##
+
+---
+
+(inline
+  (inline_element
+    (roled_text
+      (role)
+      (highlight))))
+
+==================
+Several roles
+==================
+
+[.faded.text-muted]#old#
+
+---
+
+(inline
+  (inline_element
+    (roled_text
+      (role)
+      (role)
+      (highlight))))

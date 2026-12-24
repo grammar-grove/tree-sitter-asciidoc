@@ -1,0 +1,70 @@
+==================
+Counter
+==================
+
+{counter:shelf}
+
+---
+
+(inline
+  (inline_element
+    (counter
+      (counter_function)
+      (attribute_name))))
+
+==================
+Silent counter
+==================
+
+{counter2:shelf}
+
+---
+
+(inline
+  (inline_element
+    (counter
+      (counter_function)
+      (attribute_name))))
+
+==================
+Counter with a numeric seed
+==================
+
+{counter:shelf:8}
+
+---
+
+(inline
+  (inline_element
+    (counter
+      (counter_function)
+      (attribute_name)
+      (initial_value))))
+
+==================
+Counter with a letter seed
+==================
+
+{counter:shelf:K}
+
+---
+
+(inline
+  (inline_element
+    (counter
+      (counter_function)
+      (attribute_name)
+      (initial_value))))
+
+==================
+Attribute that is only named counter
+==================
+
+{counter}
+
+---
+
+(inline
+  (inline_element
+    (attribute_reference
+      (attribute_name))))

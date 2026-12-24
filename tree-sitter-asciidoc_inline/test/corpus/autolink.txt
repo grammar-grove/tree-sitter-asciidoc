@@ -1,0 +1,116 @@
+==================
+Bare addresses and email forms
+==================
+
+www.example.org
+www.example.org/kiln
+http://www.example.org
+http://www.example.org/kiln
+https://www.example.org
+https://www.example.org/kiln
+irc://www.example.org
+HTTPS://www.example.org/kiln
+www.example.net/find?q=Glaze+(celadon)
+www.example.net/find?q=(celadon))+x
+www.example.net/find?q=cone&n=6
+ada@pot.test
+ada+kiln@post.example
+a.d-a_s@p.q
+"www.example.net/find?q=Glaze+(celadon)"
+www.example.net/find?q=Glaze+(celadon)[jar]
+"www.example.net/find?q=Glaze+(celadon)[jar]"
+"a.d-a_s@p.q"
+a.d-a_s@p.q[jar]
+"a.d-a_s@p.q[jar]"
+
+---
+
+(inline
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (uri
+        (email))))
+  (inline_element
+    (autolink
+      (uri
+        (email))))
+  (inline_element
+    (autolink
+      (uri
+        (email))))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element
+    (autolink
+      (labled_uri
+        (uri
+          (link_url))
+        (uri_label))))
+  (inline_element
+    (autolink
+      (labled_uri
+        (uri
+          (link_url))
+        (uri_label))))
+  (inline_element
+    (autolink
+      (uri
+        (email))))
+  (inline_element
+    (autolink
+      (labled_uri
+        (uri
+          (email))
+        (uri_label))))
+  (inline_element
+    (autolink
+      (labled_uri
+        (uri
+          (email))
+        (uri_label)))))
