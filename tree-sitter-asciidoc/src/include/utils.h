@@ -68,7 +68,6 @@ typedef enum TokenType {
 
 static isize heading_level_below(TSLexer *lexer);
 static bool finish_cell_attr(TSLexer *lexer, i32 first);
-static bool header_goes_on(TSLexer *lexer);
 static bool closes_or_ends_line(Scanner const *s, TSLexer *lexer, BlockKind kind, usize counter);
 
 static inline bool parse_table_attr(TSLexer *lexer);

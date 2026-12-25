@@ -551,7 +551,7 @@ bool tree_sitter_asciidoc_external_scanner_scan(void *payload, TSLexer *lexer, c
                                 }
                             }
                             lexer->result_symbol = TOKEN_LINE_COMMENT_MARKER;
-                            if(valid_symbols[TOKEN_HEADER_COMMENT_MARKER] && header_goes_on(lexer)) {
+                            if(valid_symbols[TOKEN_HEADER_COMMENT_MARKER]) {
                                 lexer->result_symbol = TOKEN_HEADER_COMMENT_MARKER;
                             }
                             return true;
@@ -761,32 +761,6 @@ static bool finish_cell_attr(TSLexer *lexer, i32 first) {
         return false;
     }
     return lexer->lookahead == '|' || lexer->lookahead == '!';
-}
-
-// Whether the lines after a comment continue the document header: the first one that is not a comment is neither blank
-// nor a heading. Capped like the look-ahead for headings.
-static bool header_goes_on(TSLexer *lexer) {
-    for(usize line = 0; line < HEADING_LOOKAHEAD_LINES; ++line) {
-        while(!is_newline(lexer->lookahead) && !is_eof(lexer)) {
-            lexer->advance(lexer, false);
-        }
-        if(lexer->lookahead == '\r') {
-            lexer->advance(lexer, false);
-        }
-        if(is_eof(lexer)) {
-            return false;
-        }
-        lexer->advance(lexer, false);
-
-        if(lexer->lookahead != '/') {
-            return !is_newline(lexer->lookahead) && !is_eof(lexer) && lexer->lookahead != '=';
-        }
-        lexer->advance(lexer, false);
-        if(lexer->lookahead != '/') {
-            return true;
-        }
-    }
-    return false;
 }
 
 // The level (0 to 5) of the heading that the rest of an attribute list leads to, or -1. Only attribute lists, block

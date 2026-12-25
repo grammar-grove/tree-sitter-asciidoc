@@ -261,3 +261,62 @@ text
           (paragraph
             (line)))
         (delimited_block_end_marker)))))
+
+==================|||
+Comment below the title before a blank line
+==================|||
+
+= Title
+// anchor: top
+
+text
+
+---|||
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (line_comment
+        (line_comment_marker)
+        (body))))
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))
+
+==================|||
+Comment between header attributes
+==================|||
+
+= Title
+:toc:
+// settings
+:icons: font
+
+text
+
+---|||
+
+(document
+  (block_element
+    (document_title
+      (title_h0_marker)
+      (line)
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker))
+      (line_comment
+        (line_comment_marker)
+        (body))
+      (document_attr
+        (document_attr_marker)
+        (attr_name)
+        (document_attr_marker)
+        (line))))
+  (block_element
+    (section_block
+      (paragraph
+        (line)))))

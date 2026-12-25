@@ -6,7 +6,7 @@ exports.rules = {
       $.title_h0_marker,
       $._WHITE_SPACE,
       $.line,
-      // The scanner marks the comments that have more of the header after them.
+      // The scanner marks every comment in the header, which would otherwise read as an author line.
       repeat(alias($._header_comment, $.line_comment)),
       optional(
         seq(
@@ -16,7 +16,13 @@ exports.rules = {
           optional(seq($.revision_line, repeat(alias($._header_comment, $.line_comment)))),
         ),
       ),
-      repeat(choice($.document_attr, $.block_macro)),
+      // Comments before the first attribute are taken above.
+      optional(
+        seq(
+          choice($.document_attr, $.block_macro),
+          repeat(choice($.document_attr, $.block_macro, alias($._header_comment, $.line_comment))),
+        ),
+      ),
       $._block_end,
     ),
   author_line: ($) => anySep1($.author, seq(";", $._WHITE_SPACE)),
