@@ -1,0 +1,137 @@
+==================
+The word pass is text
+==================
+
+you can pass this and compare icon:compass[]
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (inline_macro
+      (macro_name)
+      (target))))
+
+==================
+A macro name without brackets is text
+==================
+
+Embed a video:
+and link:x.html
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element
+    (word
+      (macro_name)))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word
+      (macro_name)))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word)))
+
+==================
+A caret that does not close is text
+==================
+
+see {url}[Maven Plugin^] and a ^ b
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (attribute_reference
+      (attribute_name)))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element
+    (word)))
+
+==================
+An unpaired double delimiter is text
+==================
+
+C++ and a ** b and ``page''
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element)
+  (inline_element))
+
+==================
+A full stop after an address is punctuation
+==================
+
+Read https://gradle.org.
+Next line.
+
+---
+
+(inline
+  (inline_element
+    (word))
+  (inline_element
+    (autolink
+      (uri
+        (link_url))))
+  (inline_element)
+  (inline_element
+    (word))
+  (inline_element
+    (word))
+  (inline_element))

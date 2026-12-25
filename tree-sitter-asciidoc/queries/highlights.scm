@@ -12,6 +12,8 @@
 
 (email) @markup.link.url @markup.link
 
+(url) @markup.link.url @markup.link
+
 (author_line
   ";" @punctuation.delimiter)
 

@@ -1,4 +1,4 @@
-const { escaped_ch, anySep1 } = require("../../common/common");
+const { escaped_ch } = require("../../common/common");
 
 exports.rules = {
   autolink: ($) => choice($.uri, $.labled_uri, seq('"', $.uri, '"'), seq('"', $.labled_uri, '"')),
@@ -6,7 +6,13 @@ exports.rules = {
 
   uri_label: ($) => repeat1(escaped_ch("]", false, $.replacement)),
   uri: ($) => choice($.link_url, $.email),
-  link_url: ($) => seq(choice(seq(/\w[\w\d+.-][\w\d+.-]*:\/\//), /www\./i), prec.right(anySep1($._uri_segment, "."))),
+  link_url: ($) =>
+    seq(
+      choice(seq(/\w[\w\d+.-][\w\d+.-]*:\/\//), /www\./i),
+      $._uri_segment,
+      // Each dot is followed directly by more of the address, so a full stop after it is punctuation.
+      optional(token.immediate(/(\.[^\.\s\[\]\"]+)+/)),
+    ),
   // biome-ignore lint/complexity/noUselessEscapeInRegex: xxx
   _uri_segment: ($) => /[^\.\s\[\]\"]+/,
 

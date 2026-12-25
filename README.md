@@ -20,6 +20,16 @@ This grammar is consumed by [tree-sitter-language-pack](https://github.com/xberg
 pins it by commit. Versions are GitHub tags and releases; it is not published to any package registry. To release, raise
 `metadata.version` in `tree-sitter.json`: CI tags it once the checks pass on `main`.
 
+## Limitations
+
+- A header author has at most three names; a longer line is an error. Asciidoctor keeps the whole line as the name.
+- A description term that starts with `:` (`:name:: text`) is read as a document attribute.
+- An attribute list above a heading closes the open sections only when nothing but attribute lists, a block title,
+  line comments and blank lines separate them, within 32 lines. A `[[anchor]]` line between them does not count.
+- A comment between header attributes is not part of the header.
+- A block or table without its closing delimiter is an error.
+- Inline: a cross reference whose text holds `<` or `>`, and an unclosed `+++`, are errors.
+
 ## Develop
 
 Install [mise](https://mise.jdx.dev) and a C compiler, then:

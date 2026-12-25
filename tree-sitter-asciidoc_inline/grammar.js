@@ -55,6 +55,20 @@ module.exports = grammar({
     // when a matching close (`" or `') exists on the line.
     $._typographic_double_begin,
     $._typographic_single_begin,
+    // The `:` of an inline macro, emitted only when a `[` follows on the line,
+    // so that `video:` or a `pass` inside other text stays text.
+    $._macro_colon,
+    // Openers of superscript and subscript, emitted only when they close
+    // before the next space.
+    $._superscript_begin,
+    $._subscript_begin,
+    // Openers of the unconstrained forms, emitted only when the same pair
+    // follows, so that `C++` or ``quoted'' stays text.
+    $._double_emphasis_begin,
+    $._double_italic_begin,
+    $._double_monospace_begin,
+    $._double_highlight_begin,
+    $._double_plus_begin,
   ],
   precedences: ($) => [[$.autolink, $._punctuation]],
   conflicts: ($) => [[$.roled_text, $._punctuation]],
@@ -145,7 +159,7 @@ module.exports = grammar({
         "wavedrom",
       ),
     inline_macro: ($) =>
-      seq($.macro_name, token.immediate(":"), optional(choice($.target)), "[", optional($.attr), "]"),
+      seq($.macro_name, alias($._macro_colon, ":"), optional(choice($.target)), "[", optional($.attr), "]"),
     target: ($) =>
       repeat1(
         escaped_ch(
@@ -156,6 +170,7 @@ module.exports = grammar({
           $.escaped_sequence,
           $.passthrough,
           $.macro_passthrough,
+          "pass",
         ),
       ),
     // A macro attribute list, e.g. `[Alt Text,200,role=external]`.  Entries
@@ -192,14 +207,21 @@ module.exports = grammar({
 
     _footnotename: ($) => choice("footnote", "footnoteref"),
     footnote: ($) =>
-      seq(alias($._footnotename, $.macro_name), token.immediate(":"), optional($.target), "[", optional($.attr), "]"),
+      seq(
+        alias($._footnotename, $.macro_name),
+        alias($._macro_colon, ":"),
+        optional($.target),
+        "[",
+        optional($.attr),
+        "]",
+      ),
 
     _stem_attr: ($) => repeat1(choice(/[^\]]/, "\\]")),
     _stem_name: ($) => choice("latexmath", "stem", "asciimath"),
     stem_macro: ($) =>
       seq(
         alias($._stem_name, $.macro_name),
-        token.immediate(":"),
+        alias($._macro_colon, ":"),
         optional($.target),
         "[",
         optional(alias($._stem_attr, $.attr)),
@@ -208,7 +230,7 @@ module.exports = grammar({
     macro_passthrough: ($) =>
       seq(
         alias("pass", $.macro_name),
-        token.immediate(":"),
+        alias($._macro_colon, ":"),
         optional($.target),
         "[",
         optional(alias($._stem_attr, $.attr)),
@@ -273,7 +295,7 @@ module.exports = grammar({
     attribute_reference: ($) => seq("{", $.attribute_name, "}"),
     attribute_name: (_) => token(/[A-Za-z0-9_][A-Za-z0-9_-]*/),
     word: ($) => choice($.super_escape, $._character, $._fallback_token, $.escaped_sequence, "f"),
-    _fallback_token: ($) => choice($.macro_name, $._stem_name, $._footnotename),
+    _fallback_token: ($) => choice($.macro_name, $._stem_name, $._footnotename, "pass"),
     super_escape: ($) => "\\\\",
     _character: ($) =>
       token(
@@ -341,7 +363,7 @@ module.exports = grammar({
         // triple-plus: raw, no substitution at all (e.g. inline HTML)
         seq(token(prec(2, "+++")), repeat(escaped_ch("+", true)), token(prec(2, "+++"))),
         // unconstrained
-        seq(token(prec(1, "++")), repeat(escaped_ch("+", true)), "++"),
+        seq(alias($._double_plus_begin, "++"), repeat(escaped_ch("+", true)), "++"),
         seq("$$", repeat1(escaped_ch("$", true, "\\$$")), "$$"),
       ),
     xref: ($) =>
@@ -362,10 +384,12 @@ module.exports = grammar({
     roled_text: ($) => seq("[", repeat1(seq(".", $.role)), "]", $.highlight),
     role: (_) => token(/[A-Za-z0-9_][A-Za-z0-9_-]*/),
 
-    emphasis: ($) => create_text_formatting("*", $._emphasis_begin, [$.italic, $.monospace, $.highlight]),
-    italic: ($) => create_text_formatting("_", $._italic_begin, [$.emphasis, $.monospace, $.highlight]),
-    monospace: ($) => create_text_formatting("`", $._monospace_begin, []),
-    highlight: ($) => create_text_formatting("#", $._highlight_begin, []),
+    emphasis: ($) =>
+      create_text_formatting("*", $._emphasis_begin, $._double_emphasis_begin, [$.italic, $.monospace, $.highlight]),
+    italic: ($) =>
+      create_text_formatting("_", $._italic_begin, $._double_italic_begin, [$.emphasis, $.monospace, $.highlight]),
+    monospace: ($) => create_text_formatting("`", $._monospace_begin, $._double_monospace_begin, []),
+    highlight: ($) => create_text_formatting("#", $._highlight_begin, $._double_highlight_begin, []),
 
     // Typographic (curved) quotes: "`double`" and '`single`'.  The inner
     // backticks belong to the quote, so this must outrank `monospace`,
@@ -382,8 +406,8 @@ module.exports = grammar({
     // Superscript (^x^) and subscript (~x~) are unconstrained but their
     // content is a single run with no unescaped spaces, so they can't reuse
     // `escaped_ch` (which permits whitespace) like the formatting above.
-    superscript: ($) => seq(token(prec(1, "^")), repeat1(choice(/[^\s^]/, "\\^")), "^"),
-    subscript: ($) => seq(token(prec(1, "~")), repeat1(choice(/[^\s~]/, "\\~")), "~"),
+    superscript: ($) => seq(alias($._superscript_begin, "^"), repeat1(choice(/[^\s^]/, "\\^")), "^"),
+    subscript: ($) => seq(alias($._subscript_begin, "~"), repeat1(choice(/[^\s~]/, "\\~")), "~"),
 
     index_term2: ($) => seq("((", $.term, optional(seq(",", $.term)), "))"),
     index_term: ($) => seq("(((", $.term, optional(seq(",", $.term)), optional(seq(",", $.term)), ")))"),
@@ -392,7 +416,7 @@ module.exports = grammar({
   },
 });
 
-function create_text_formatting(ch, begin, args) {
+function create_text_formatting(ch, begin, doubleBegin, args) {
   return choice(
     // Constrained: the opening delimiter is supplied by the external
     // scanner (BEGIN), which only fires when the span actually closes.
@@ -404,6 +428,6 @@ function create_text_formatting(ch, begin, args) {
     // could not hold a delimiter at all and the span bound to the first one.
     seq(begin, repeat(choice(escaped_ch(ch, true, ...args), token(new RegExp("\\" + ch + "[A-Za-z0-9]")))), ch),
     // Unconstrained: a literal double delimiter.
-    seq(token(prec(1, ch + ch)), repeat(escaped_ch(ch, true, ...args)), ch + ch),
+    seq(alias(doubleBegin, ch + ch), repeat(escaped_ch(ch, true, ...args)), ch + ch),
   );
 }

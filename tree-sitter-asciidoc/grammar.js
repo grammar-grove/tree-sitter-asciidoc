@@ -19,9 +19,14 @@ module.exports = grammar({
       prec.left(
         seq(
           choice(
-            $.document_title,
+            seq(heading_attrs($, $._element_attr_h0), $.document_title),
             $.document_attr,
+            // A document may start below level 1, as an included chapter does.
             alias($._section1, $.section),
+            alias($._section2, $.section),
+            alias($._section3, $.section),
+            alias($._section4, $.section),
+            alias($._section5, $.section),
             alias($._doc_block, $.section_block),
             $.line_comment,
             $.block_comment,
@@ -39,7 +44,7 @@ module.exports = grammar({
     _section1: ($) =>
       prec.right(
         seq(
-          optional($._block_attrs),
+          heading_attrs($, $._element_attr_h1),
           $.title1,
           repeat(
             choice(
@@ -56,7 +61,7 @@ module.exports = grammar({
     _section2: ($) =>
       prec.right(
         seq(
-          optional($._block_attrs),
+          heading_attrs($, $._element_attr_h2),
           $.title2,
           repeat(
             choice(
@@ -72,7 +77,7 @@ module.exports = grammar({
     _section3: ($) =>
       prec.right(
         seq(
-          optional($._block_attrs),
+          heading_attrs($, $._element_attr_h3),
           $.title3,
           repeat(
             choice(
@@ -87,7 +92,7 @@ module.exports = grammar({
     _section4: ($) =>
       prec.right(
         seq(
-          optional($._block_attrs),
+          heading_attrs($, $._element_attr_h4),
           $.title4,
           repeat(choice($._section_comment, alias($._doc_block, $.section_block), alias($._section5, $.section))),
         ),
@@ -95,7 +100,7 @@ module.exports = grammar({
     _section5: ($) =>
       prec.right(
         seq(
-          optional($._block_attrs),
+          heading_attrs($, $._element_attr_h5),
           $.title5,
           repeat(choice($._section_comment, alias($._doc_block, $.section_block))),
         ),
@@ -185,15 +190,15 @@ module.exports = grammar({
     // (`#`), role (`.`) and option (`%`) shorthand; later entries are plain
     // positional values or `name=value` pairs.  Commas separate entries
     // except inside a quoted value.
-    element_attr: ($) =>
-      seq(
-        $.element_attr_marker,
-        optional($._WHITE_SPACE),
-        optional(seq($._lead_attr, optional($._WHITE_SPACE))),
-        repeat(seq(",", optional($._WHITE_SPACE), optional(seq($._attr, optional($._WHITE_SPACE))))),
-        alias("]", $.element_attr_marker),
-        $._NEWLINE,
-      ),
+    element_attr: ($) => element_attr($, $.element_attr_marker),
+    // The scanner tells an attribute list above a heading apart by the heading's level, so that the list closes the
+    // open sections of that level and deeper ones instead of joining their content.
+    _element_attr_h0: ($) => element_attr($, alias($._element_attr_marker_h0, $.element_attr_marker)),
+    _element_attr_h1: ($) => element_attr($, alias($._element_attr_marker_h1, $.element_attr_marker)),
+    _element_attr_h2: ($) => element_attr($, alias($._element_attr_marker_h2, $.element_attr_marker)),
+    _element_attr_h3: ($) => element_attr($, alias($._element_attr_marker_h3, $.element_attr_marker)),
+    _element_attr_h4: ($) => element_attr($, alias($._element_attr_marker_h4, $.element_attr_marker)),
+    _element_attr_h5: ($) => element_attr($, alias($._element_attr_marker_h5, $.element_attr_marker)),
     _lead_attr: ($) => choice($.named_attr, alias($._lead_positional, $.positional_attr)),
     _attr: ($) => choice($.named_attr, $.positional_attr),
     _lead_positional: ($) =>
@@ -214,11 +219,12 @@ module.exports = grammar({
         seq("'", optional(alias(repeat(escaped_ch("'", true)), $.value)), "'"),
         alias($._value_run_eq, $.value),
       ),
-    positional_attr: ($) => $._value_run,
+    positional_attr: ($) =>
+      choice($._value_run, seq('"', repeat(escaped_ch('"', true)), '"'), seq("'", repeat(escaped_ch("'", true)), "'")),
     // A value never starts or ends with whitespace (the run after a comma is the
     // separator, and a trailing run is consumed before `]`), but interior
     // spaces are allowed, as in `quote,Monty Python`.
-    _value_run: ($) => seq($._value_token, repeat(seq(optional($._WHITE_SPACE), $._value_token))),
+    _value_run: ($) => seq($._value_token, repeat(seq(optional($._WHITE_SPACE), choice($._value_token, "'", '"')))),
     _value_run_eq: ($) => seq($._value_token_eq, repeat(seq(optional($._WHITE_SPACE), $._value_token_eq))),
     _value_token: ($) => choice($._attr_word, "#", ".", "%"),
     _value_token_eq: ($) => choice($._attr_word, "#", ".", "%", "="),
@@ -268,6 +274,8 @@ module.exports = grammar({
     quoted_line: ($) => seq($.quoted_paragraph_marker, token.immediate(" "), $.line),
 
     line_comment: ($) => seq($.line_comment_marker, optional(alias(/[^\r\n]+/, $.body)), $._block_end),
+    _header_comment: ($) =>
+      seq(alias($._header_comment_marker, $.line_comment_marker), optional(alias(/[^\r\n]+/, $.body)), $._block_end),
     block_comment: ($) =>
       seq($.block_comment_start_marker, alias(repeat(seq(/[^\r\n]+/, $._NEWLINE)), $.body), $.block_comment_end_marker),
 
@@ -339,5 +347,30 @@ module.exports = grammar({
     $.dsv_table_block_marker,
     $.term,
     $.description_marker,
+    $._table_block_end_marker,
+    $._element_attr_marker_h0,
+    $._element_attr_marker_h1,
+    $._element_attr_marker_h2,
+    $._element_attr_marker_h3,
+    $._element_attr_marker_h4,
+    $._element_attr_marker_h5,
+    $._header_comment_marker,
   ],
 });
+
+function element_attr($, marker) {
+  return seq(
+    marker,
+    optional($._WHITE_SPACE),
+    optional(seq($._lead_attr, optional($._WHITE_SPACE))),
+    repeat(seq(",", optional($._WHITE_SPACE), optional(seq($._attr, optional($._WHITE_SPACE))))),
+    alias("]", $.element_attr_marker),
+    $._NEWLINE,
+  );
+}
+
+// The attribute lists and block title above a section heading.
+function heading_attrs($, attr) {
+  const list = alias(attr, $.element_attr);
+  return seq(optional(seq(list, repeat(choice(list, $._section_comment)))), optional($._block_attrs));
+}

@@ -2,6 +2,7 @@
 
 #include "../tree_sitter/parser.h"
 #include "base_types.h"
+#include "scanner.h"
 
 typedef enum TokenType {
     TOKEN_TYPE_EOF,
@@ -54,8 +55,21 @@ typedef enum TokenType {
     TOKEN_CSV_TABLE_BLOCK_MARKER,
     TOKEN_DSV_TABLE_BLOCK_MARKER,
     TOKEN_TERM,
-    TOKEN_DESCRIPTION_MARKER
+    TOKEN_DESCRIPTION_MARKER,
+    TOKEN_TABLE_BLOCK_END_MARKER,
+    TOKEN_ELEMENT_ATTR_MARKER_H0,
+    TOKEN_ELEMENT_ATTR_MARKER_H1,
+    TOKEN_ELEMENT_ATTR_MARKER_H2,
+    TOKEN_ELEMENT_ATTR_MARKER_H3,
+    TOKEN_ELEMENT_ATTR_MARKER_H4,
+    TOKEN_ELEMENT_ATTR_MARKER_H5,
+    TOKEN_HEADER_COMMENT_MARKER
 } TokenType;
+
+static isize heading_level_below(TSLexer *lexer);
+static bool finish_cell_attr(TSLexer *lexer, i32 first);
+static bool header_goes_on(TSLexer *lexer);
+static bool closes_or_ends_line(Scanner const *s, TSLexer *lexer, BlockKind kind, usize counter);
 
 static inline bool parse_table_attr(TSLexer *lexer);
 static inline bool parse_number(TSLexer *lexer);

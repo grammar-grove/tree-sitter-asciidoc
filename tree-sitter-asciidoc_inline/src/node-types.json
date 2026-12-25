@@ -1248,6 +1248,10 @@
     "named": false
   },
   {
+    "type": "pass",
+    "named": false
+  },
+  {
     "type": "pikchr",
     "named": false
   },

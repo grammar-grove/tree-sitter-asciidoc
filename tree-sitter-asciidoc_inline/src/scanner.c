@@ -10,7 +10,20 @@ typedef enum TokenType {
     TOKEN_HIGHLIGHT_BEGIN,
     TOKEN_TYPOGRAPHIC_DOUBLE_BEGIN,
     TOKEN_TYPOGRAPHIC_SINGLE_BEGIN,
+    TOKEN_MACRO_COLON,
+    TOKEN_SUPERSCRIPT_BEGIN,
+    TOKEN_SUBSCRIPT_BEGIN,
+    TOKEN_DOUBLE_EMPHASIS_BEGIN,
+    TOKEN_DOUBLE_ITALIC_BEGIN,
+    TOKEN_DOUBLE_MONOSPACE_BEGIN,
+    TOKEN_DOUBLE_HIGHLIGHT_BEGIN,
+    TOKEN_DOUBLE_PLUS_BEGIN,
 } TokenType;
+
+// How far to look for the `[` of a macro, which keeps lines full of colons linear.
+#define MACRO_LOOKAHEAD 1024
+// How far to look for the closing pair of an unconstrained span.
+#define PAIR_LOOKAHEAD 4096
 
 static bool is_space(int32_t c) {
     return c == ' ' || c == '\t';
@@ -21,7 +34,24 @@ static bool is_word_char(int32_t c) {
            (c >= '0' && c <= '9');
 }
 
-// Scan a constrained opening delimiter `d` (the lexer is positioned at it).
+// The rest of an unconstrained opener, with the lexer on its second `d`. It
+// counts only when another pair of `d` follows.
+static bool scan_pair_close(TSLexer *lexer, int32_t d, TokenType symbol) {
+    lexer->advance(lexer, false);
+    lexer->mark_end(lexer);
+    bool after_d = false;
+    for (unsigned i = 0; i < PAIR_LOOKAHEAD && !lexer->eof(lexer); i++) {
+        if (lexer->lookahead == d && after_d) {
+            lexer->result_symbol = symbol;
+            return true;
+        }
+        after_d = lexer->lookahead == d;
+        lexer->advance(lexer, false);
+    }
+    return false;
+}
+
+// Scan a constrained opening delimiter `d` (the lexer is positioned after it).
 //
 // AsciiDoc constrained formatting only applies when the span is balanced.
 // Emit the opening delimiter token only when:
@@ -32,7 +62,6 @@ static bool is_word_char(int32_t c) {
 // instead of error-recovering into a formatting node with a missing close.
 static bool scan_constrained_begin(TSLexer *lexer, int32_t d,
                                    TokenType symbol) {
-    lexer->advance(lexer, false); // consume the opening delimiter
     int32_t after = lexer->lookahead;
     if (lexer->eof(lexer) || after == d || is_space(after) || after == '\n' ||
         after == '\r') {
@@ -59,6 +88,39 @@ static bool scan_constrained_begin(TSLexer *lexer, int32_t d,
             continue;
         }
         prev = c;
+        lexer->advance(lexer, false);
+    }
+    return false;
+}
+
+// A constrained or unconstrained opener `d`, whichever the text allows.
+static bool scan_delimiter(TSLexer *lexer, const bool *valid_symbols, int32_t d, TokenType single,
+                           TokenType pair) {
+    lexer->advance(lexer, false);
+    if (lexer->lookahead == d) {
+        return valid_symbols[pair] && scan_pair_close(lexer, d, pair);
+    }
+    return valid_symbols[single] && scan_constrained_begin(lexer, d, single);
+}
+
+// The rest of a `++` opener, with the lexer on its second `+`. `+++` is the raw
+// passthrough, which the grammar lexes itself.
+static bool scan_double_plus(TSLexer *lexer) {
+    if (lexer->lookahead != '+') {
+        return false;
+    }
+    lexer->advance(lexer, false);
+    if (lexer->lookahead == '+') {
+        return false;
+    }
+    lexer->mark_end(lexer);
+    bool after_plus = false;
+    for (unsigned i = 0; i < PAIR_LOOKAHEAD && !lexer->eof(lexer); i++) {
+        if (lexer->lookahead == '+' && after_plus) {
+            lexer->result_symbol = TOKEN_DOUBLE_PLUS_BEGIN;
+            return true;
+        }
+        after_plus = lexer->lookahead == '+';
         lexer->advance(lexer, false);
     }
     return false;
@@ -104,6 +166,42 @@ static bool scan_typographic_begin(TSLexer *lexer, int32_t quote,
     return false;
 }
 
+// The `:` of a macro: its target does not start with a space, and a `[` follows on the line.
+static bool scan_macro_colon(TSLexer *lexer) {
+    lexer->advance(lexer, false);
+    lexer->mark_end(lexer);
+    if (is_space(lexer->lookahead)) {
+        return false;
+    }
+    for (unsigned i = 0; i < MACRO_LOOKAHEAD && !lexer->eof(lexer) && lexer->lookahead != '\n' &&
+                         lexer->lookahead != '\r';
+         i++) {
+        if (lexer->lookahead == '[') {
+            lexer->result_symbol = TOKEN_MACRO_COLON;
+            return true;
+        }
+        lexer->advance(lexer, false);
+    }
+    return false;
+}
+
+// A superscript or subscript opener `d`: one run without spaces, then an unescaped `d`.
+static bool scan_script_begin(TSLexer *lexer, int32_t d, TokenType symbol) {
+    lexer->advance(lexer, false);
+    lexer->mark_end(lexer);
+    int32_t prev = 0;
+    while (!lexer->eof(lexer) && !is_space(lexer->lookahead) && lexer->lookahead != '\n' && lexer->lookahead != '\r') {
+        int32_t c = lexer->lookahead;
+        if (c == d && prev != '\\') {
+            lexer->result_symbol = symbol;
+            return prev != 0;
+        }
+        prev = c;
+        lexer->advance(lexer, false);
+    }
+    return false;
+}
+
 void *tree_sitter_asciidoc_inline_external_scanner_create() {
     return NULL;
 }
@@ -131,22 +229,32 @@ bool tree_sitter_asciidoc_inline_external_scanner_scan(
     // Spaces only count toward a hard wrap when they follow text on the
     // line; leading indentation (column 0) does not, so "    +" stays
     // punctuation while "text +" is a hard wrap.
+    // Before the whitespace below is skipped: the colon is part of the macro name.
+    if (valid_symbols[TOKEN_MACRO_COLON] && lexer->lookahead == ':') {
+        return scan_macro_colon(lexer);
+    }
+
     bool had_space = false;
-    bool at_line_start = lexer->get_column(lexer) == 0;
+    bool crossed_newline = false;
+    unsigned spaces = 0;
     for (;;) {
         if (lexer->lookahead == ' ' || lexer->lookahead == '\t') {
-            if (!at_line_start) {
-                had_space = true;
-            }
+            had_space = !crossed_newline;
+            spaces++;
             lexer->advance(lexer, true);
         } else if (lexer->lookahead == '\n' || lexer->lookahead == '\r') {
             // A newline ends the run of spaces relevant to a hard wrap.
             had_space = false;
-            at_line_start = true;
+            crossed_newline = true;
             lexer->advance(lexer, true);
         } else {
             break;
         }
+    }
+    // The column costs as much as the line is long, so it is read only where a
+    // hard wrap is possible.
+    if (had_space && lexer->lookahead == '+' && lexer->get_column(lexer) == spaces) {
+        had_space = false;
     }
 
     // Hard wrap: a trailing " +" at the end of a line.
@@ -159,21 +267,31 @@ bool tree_sitter_asciidoc_inline_external_scanner_scan(
             lexer->result_symbol = TOKEN_HARD_WRAP_PLUS;
             return true;
         }
-        return false;
+        return valid_symbols[TOKEN_DOUBLE_PLUS_BEGIN] && scan_double_plus(lexer);
     }
 
     int32_t la = lexer->lookahead;
-    if (valid_symbols[TOKEN_EMPHASIS_BEGIN] && la == '*') {
-        return scan_constrained_begin(lexer, '*', TOKEN_EMPHASIS_BEGIN);
+    if (valid_symbols[TOKEN_SUPERSCRIPT_BEGIN] && la == '^') {
+        return scan_script_begin(lexer, '^', TOKEN_SUPERSCRIPT_BEGIN);
     }
-    if (valid_symbols[TOKEN_ITALIC_BEGIN] && la == '_') {
-        return scan_constrained_begin(lexer, '_', TOKEN_ITALIC_BEGIN);
+    if (valid_symbols[TOKEN_SUBSCRIPT_BEGIN] && la == '~') {
+        return scan_script_begin(lexer, '~', TOKEN_SUBSCRIPT_BEGIN);
     }
-    if (valid_symbols[TOKEN_MONOSPACE_BEGIN] && la == '`') {
-        return scan_constrained_begin(lexer, '`', TOKEN_MONOSPACE_BEGIN);
+    if (la == '*' && (valid_symbols[TOKEN_EMPHASIS_BEGIN] || valid_symbols[TOKEN_DOUBLE_EMPHASIS_BEGIN])) {
+        return scan_delimiter(lexer, valid_symbols, '*', TOKEN_EMPHASIS_BEGIN, TOKEN_DOUBLE_EMPHASIS_BEGIN);
     }
-    if (valid_symbols[TOKEN_HIGHLIGHT_BEGIN] && la == '#') {
-        return scan_constrained_begin(lexer, '#', TOKEN_HIGHLIGHT_BEGIN);
+    if (la == '_' && (valid_symbols[TOKEN_ITALIC_BEGIN] || valid_symbols[TOKEN_DOUBLE_ITALIC_BEGIN])) {
+        return scan_delimiter(lexer, valid_symbols, '_', TOKEN_ITALIC_BEGIN, TOKEN_DOUBLE_ITALIC_BEGIN);
+    }
+    if (la == '`' && (valid_symbols[TOKEN_MONOSPACE_BEGIN] || valid_symbols[TOKEN_DOUBLE_MONOSPACE_BEGIN])) {
+        return scan_delimiter(lexer, valid_symbols, '`', TOKEN_MONOSPACE_BEGIN, TOKEN_DOUBLE_MONOSPACE_BEGIN);
+    }
+    if (la == '#' && (valid_symbols[TOKEN_HIGHLIGHT_BEGIN] || valid_symbols[TOKEN_DOUBLE_HIGHLIGHT_BEGIN])) {
+        return scan_delimiter(lexer, valid_symbols, '#', TOKEN_HIGHLIGHT_BEGIN, TOKEN_DOUBLE_HIGHLIGHT_BEGIN);
+    }
+    if (la == '+' && valid_symbols[TOKEN_DOUBLE_PLUS_BEGIN]) {
+        lexer->advance(lexer, false);
+        return scan_double_plus(lexer);
     }
     if (valid_symbols[TOKEN_TYPOGRAPHIC_DOUBLE_BEGIN] && la == '"') {
         return scan_typographic_begin(lexer, '"',

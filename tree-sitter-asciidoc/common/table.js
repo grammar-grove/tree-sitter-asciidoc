@@ -22,18 +22,33 @@ exports.rules = {
   dsv_record: ($) => seq(dsvSep(":", alias(repeat1(/[^:\r\n]/), $.table_cell_content)), $._block_end),
 
   table_block: ($) =>
-    prec.left(seq($.table_block_marker, repeat(choice($.table_cell, $.ntable_block)), $.table_block_marker)),
+    prec.left(
+      seq(
+        $.table_block_marker,
+        repeat(choice($.table_cell, $.ntable_block)),
+        // A token of its own, so that an empty last cell does not open a nested table.
+        alias($._table_block_end_marker, $.table_block_marker),
+      ),
+    ),
   table_cell: ($) =>
     prec.right(
       seq(
         optional($.table_cell_attr),
         choice(
-          seq("|", token.immediate(/\r?\n/), anySep(alias($._section_block, $.section_block), $.list_continuation)),
+          seq(
+            "|",
+            token.immediate(/\r?\n/),
+            anySep(alias($._section_block, $.section_block), $.list_continuation),
+            // Text may follow the blocks of a cell. It starts with a visible character, so that the blank line before
+            // the next cell is not text.
+            optional(alias($._table_cell_text, $.table_cell_content)),
+          ),
           seq("|", $.table_cell_content),
         ),
       ),
     ),
   table_cell_content: ($) => repeat1(choice(/[^|]/, "\\|")),
+  _table_cell_text: ($) => seq(/[^|\s]/, repeat(choice(/[^|]/, "\\|"))),
 
   ntable_block: ($) =>
     prec.left(seq(optional($.element_attr), $.ntable_block_marker, repeat($.ntable_cell), $.ntable_block_marker)),

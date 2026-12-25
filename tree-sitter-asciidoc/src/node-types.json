@@ -82,6 +82,10 @@
         {
           "type": "middlename",
           "named": true
+        },
+        {
+          "type": "url",
+          "named": true
         }
       ]
     }
@@ -129,11 +133,15 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "block_comment",
+          "named": true
+        },
+        {
+          "type": "block_title",
           "named": true
         },
         {
@@ -142,6 +150,10 @@
         },
         {
           "type": "document_title",
+          "named": true
+        },
+        {
+          "type": "element_attr",
           "named": true
         },
         {
@@ -503,6 +515,10 @@
         },
         {
           "type": "line",
+          "named": true
+        },
+        {
+          "type": "line_comment",
           "named": true
         },
         {
@@ -1840,6 +1856,10 @@
   },
   {
     "type": "title_h5_marker",
+    "named": true
+  },
+  {
+    "type": "url",
     "named": true
   },
   {
