@@ -28,7 +28,7 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
   line comments and blank lines separate them, within 32 lines. A `[[anchor]]` line between them does not count.
 - A `////` block comment in a document header is an error.
 - A block or table without its closing delimiter is an error.
-- Inline: a cross reference whose text holds `<` or `>`, and an unclosed `+++`, are errors.
+- Inline: a cross reference whose text holds `>`, and an unclosed `+++`, are errors.
 
 ## Develop
 
