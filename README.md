@@ -25,7 +25,8 @@ pins it by commit. Versions are GitHub tags and releases; it is not published to
 - A header author has at most three names; a longer line is an error. Asciidoctor keeps the whole line as the name.
 - A description term that starts with `:` (`:name:: text`) is read as a document attribute.
 - An attribute list above a heading closes the open sections only when nothing but attribute lists, a block title,
-  line comments and blank lines separate them, within 32 lines. A `[[anchor]]` line between them does not count.
+  line comments and blank lines separate them, at most 31 lines of these. With 32 or more, the result is an `ERROR`.
+  A `[[anchor]]` line between them does not count.
 - A `////` block comment in a document header is an error.
 - A block or table without its closing delimiter is an error.
 - Inline: a cross reference whose text holds `>`, and an unclosed `+++`, are errors.
